@@ -7,6 +7,7 @@ fi
 
 # echo https://adventofcode.com/`date +"%Y %e"`;
 ./get_day.py `date +"%Y %e"` $EXT;
+exit
 if [ $? == 0 ];
 then
     subl `date +"%Y"`/`date +"%d"`*
