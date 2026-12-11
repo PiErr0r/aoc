@@ -107,6 +107,32 @@ function try_to_finish(R, SS, G, w) {
     return ret
 }
 
+function push_starts_to_q(q, SS, G, R) {
+    const mn = floor(SS.reduce((acc, curr) => {
+        acc = min(acc, curr.length / 3)
+        return acc
+    }, 1e9))
+    iter(SS, ss => {
+        nR = copy(R)
+        iter(ss, (dir, i) => {
+            let dy, dx
+            switch (dir) {
+                case 'U': dy = -1; dx = 0; break
+                case 'D': dy = 1; dx = 0; break
+                case 'L': dy = 0; dx = -1; break
+                case 'R': dy = 0; dx = 1; break
+            }
+            nR = nR.map(([ry, rx]) => {
+                const [ny, nx] = [ry+dy, rx+dx]
+                if (!inBB(ny, nx, G) || G[ny][nx] === '#') return [ry, rx]
+                return [ny, nx]
+            })
+            if (i >= mn) return true
+        })
+        q.push([copy(nR), mn + 1, ss.slice(0, mn + 1)])
+    })
+}
+
 function broad_bfs(G, RR) {
     const SS = bfs(G, RR)[1]
     const prob = SS.reduce((acc, curr) => {
@@ -146,7 +172,7 @@ function broad_bfs(G, RR) {
                 ret = f
             } else if (f === ret) {
                 debug(cnt)
-                if (cnt === 5) return ret
+                if (cnt === 10) return ret
                 ++cnt
             }
         }
